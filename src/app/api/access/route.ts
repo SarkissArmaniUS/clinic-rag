@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { verifyKey } from "@/core/access";
+import { tokenFor, verifyKey } from "@/core/access";
 import { checkRateLimit } from "@/core/ratelimit";
 
 export async function POST(req: Request) {
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Invalid access code." }, { status: 401 });
   }
 
-  (await cookies()).set("access_key", key, {
+  (await cookies()).set("access_key", tokenFor(key), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

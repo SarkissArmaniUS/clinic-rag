@@ -29,3 +29,18 @@ export function verifyKey(key: string | null | undefined): string | null {
   }
   return null;
 }
+
+// Cookie value is the SHA-256 hash of the key, never the key itself.
+export function tokenFor(key: string): string {
+  return sha(key).toString("hex");
+}
+
+export function verifyToken(token: string | null | undefined): string | null {
+  if (!token) return null;
+  const candidate = Buffer.from(token, "hex");
+  if (candidate.length !== 32) return null;
+  for (const entry of loadKeys()) {
+    if (timingSafeEqual(candidate, entry.hash)) return entry.name;
+  }
+  return null;
+}

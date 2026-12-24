@@ -8,6 +8,7 @@ import type { DomainPack } from "@/packs/types";
 const GraphState = Annotation.Root({
   ...MessagesAnnotation.spec,
   context: Annotation<string>(),
+  ragFailed: Annotation<boolean>(),
 });
 type State = typeof GraphState.State;
 
@@ -60,13 +61,20 @@ export function buildGraph(pack: DomainPack) {
           .join("\n\n");
       return { context };
     } catch (err) {
-      console.error("retrieve error", err);
-      return { context: "" };
+      // Log the real cause and tell the model, so an outage is not seen as "no info".
+      console.error("[rag] retrieve failed:", err);
+      return { context: "", ragFailed: true };
     }
   };
 
   const answer = async (state: State) => {
-    const rag = state.context
+    const rag = state.ragFailed
+        ? [
+          "The document search is temporarily unavailable.",
+          "Tell the person that you cannot check the clinic information right now and refer them to the administrator.",
+          "Do not guess or invent any facts.",
+        ].join(" ")
+        : state.context
         ? [
           "Below are excerpts from the clinic's documents.",
           "Answer questions about services, prices, doctors, schedules, and procedure preparation ONLY based on them.",
