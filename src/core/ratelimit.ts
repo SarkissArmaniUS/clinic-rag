@@ -27,7 +27,8 @@ export async function checkRateLimit(id: string): Promise<boolean> {
         const { success } = await l.limit(id);
         return success;
     } catch (err) {
+        // Fail closed: block requests when the limiter is unavailable.
         console.error("ratelimit error", err);
-        return true;
+        return false;
     }
 }
