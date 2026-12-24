@@ -5,7 +5,7 @@ import { getSupabase } from "@/core/supabase";
 
 const TZ = "America/New_York";
 
-const whenFormat = new Intl.DateTimeFormat("uk-UA", {
+const whenFormat = new Intl.DateTimeFormat("en-US", {
     weekday: "short",
     day: "2-digit",
     month: "2-digit",

@@ -1,7 +1,7 @@
 import type { DomainPack } from "./types";
 import { clinicTools } from "./clinic-tools";
 
-const ADMIN_CONTACT = "administrator phone: +380 00 000 00 00";
+const ADMIN_CONTACT = "administrator phone: +1 (212) 555-0142";
 
 export const clinicPack: DomainPack = {
   id: "clinic",
@@ -34,7 +34,7 @@ export const clinicPack: DomainPack = {
   emergencyPrompt: [
     "The patient described symptoms that may be dangerous to life or health.",
     "Reply briefly and calmly in the user's language.",
-    "Say that they need to urgently call an ambulance at 103 or 112 or go to the nearest hospital, and not wait for a clinic appointment.",
+    "Say that they need to urgently call an ambulance at 911 or go to the nearest hospital, and not wait for a clinic appointment.",
     "Do not make diagnoses, do not give medication, and do not suggest booking an appointment.",
   ].join(" "),
 
@@ -47,6 +47,22 @@ export const clinicPack: DomainPack = {
     "lost consciousness", "passed out",
     "knocked out a tooth", "knocked out", "head injury",
     "temperature 39", "temperature 40", "high temperature 39", "high fever",
+    // French
+    "difficulté à respirer", "difficile de respirer", "je n'arrive pas à respirer", "j'étouffe",
+    "saignement qui ne s'arrête pas", "perte de conscience", "évanoui",
+    "gonflement du visage", "gonflement du cou", "forte fièvre",
+    // German
+    "schwer atmen", "keine luft", "kann nicht atmen", "ersticke",
+    "blutung hört nicht auf", "starke blutung", "bewusstlos", "ohnmächtig",
+    "geschwollenes gesicht", "geschwollener hals", "hohes fieber",
+    // Italian
+    "difficoltà a respirare", "non riesco a respirare", "sto soffocando",
+    "non smette di sanguinare", "emorragia che non si ferma", "perso conoscenza", "svenuto",
+    "gonfiore al viso", "gonfiore al collo", "febbre alta",
+    // Spanish
+    "dificultad para respirar", "no puedo respirar", "me ahogo",
+    "no deja de sangrar", "sangrado que no para", "perdí el conocimiento", "desmayado",
+    "hinchazón de la cara", "hinchazón del cuello", "fiebre alta",
   ],
 
   tools: clinicTools,
